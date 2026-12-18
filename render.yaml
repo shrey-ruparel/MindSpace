@@ -19,10 +19,7 @@ services:
       - key: ENCRYPTION_KEY
         generateValue: true
       - key: FRONTEND_URL
-        fromService:
-          type: web
-          name: mindspace
-          property: host
+        value: https://mindspace-9o9o.onrender.com
       - key: MONGO_URI
         sync: false
       - key: GEMINI_API_KEY
@@ -51,7 +48,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: mindspace-api
-          property: host
+        value: https://mindspace-api-npv5.onrender.com/api
