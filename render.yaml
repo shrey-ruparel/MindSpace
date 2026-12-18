@@ -6,6 +6,7 @@ services:
     name: mindspace-api
     runtime: node
     plan: free
+    region: singapore
     rootDir: backend
     buildCommand: npm ci --omit=dev
     startCommand: node server.js
