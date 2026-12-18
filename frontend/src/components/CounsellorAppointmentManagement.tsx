@@ -186,7 +186,7 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
     return (
       <div className="pt-16 min-h-screen px-4 sm:px-6 lg:px-8 py-12 flex items-center justify-center">
         <div className="bg-red-900/40 border border-red-700 p-8 rounded-lg shadow-xl text-center">
-          <p className="text-2xl font-bold text-white mb-4">Waiting for admin approval</p>
+          <p className="text-2xl font-bold text-ink mb-4">Waiting for admin approval</p>
           <p className="text-gray-300">Your counsellor profile is currently under review. Once approved, you will be able to manage appointments here.</p>
         </div>
       </div>
@@ -205,7 +205,7 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-serif font-normal mb-4 text-sage-700">
             Appointment Management
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
@@ -229,7 +229,7 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
               transition={{ delay: 0.2 }}
               className="space-y-6"
             >
-              <h2 className="text-2xl font-semibold text-white mb-4 flex items-center">
+              <h2 className="text-2xl font-serif font-normal text-ink mb-4 flex items-center">
                 <Clock className="w-6 h-6 text-yellow-400 mr-2" />
                 Pending Requests ({pendingAppointments.length})
               </h2>
@@ -246,7 +246,7 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
                     >
                       <div className="flex items-center space-x-3 mb-2">
                         <User className="w-5 h-5 text-yellow-400" />
-                        <p className="text-white font-medium">
+                        <p className="text-ink font-medium">
                           {appointment.anonymous ? 'Anonymous Student' : appointment.student_id.name}
                         </p>
                       </div>
@@ -291,7 +291,7 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
               transition={{ delay: 0.3 }}
               className="space-y-6"
             >
-              <h2 className="text-2xl font-semibold text-white mb-4 flex items-center">
+              <h2 className="text-2xl font-serif font-normal text-ink mb-4 flex items-center">
                 <CheckCircle className="w-6 h-6 text-green-400 mr-2" />
                 Approved & Scheduled ({approvedAppointments.length})
               </h2>
@@ -308,7 +308,7 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
                     >
                       <div className="flex items-center space-x-3 mb-2">
                         <User className="w-5 h-5 text-green-400" />
-                        <p className="text-white font-medium">
+                        <p className="text-ink font-medium">
                           {appointment.anonymous ? 'Anonymous Student' : appointment.student_id.name}
                         </p>
                       </div>
@@ -391,7 +391,7 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
           transition={{ delay: 0.4 }}
           className="mt-8 space-y-6"
         >
-          <h2 className="text-2xl font-semibold text-white mb-4 flex items-center">
+          <h2 className="text-2xl font-serif font-normal text-ink mb-4 flex items-center">
             <Ban className="w-6 h-6 text-red-400 mr-2" />
             Rejected Appointments ({rejectedAppointments.length})
           </h2>
@@ -408,7 +408,7 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
                 >
                   <div className="flex items-center space-x-3 mb-2">
                     <User className="w-5 h-5 text-red-400" />
-                    <p className="text-white font-medium">
+                    <p className="text-ink font-medium">
                       {appointment.anonymous ? 'Anonymous Student' : appointment.student_id.name}
                     </p>
                   </div>
@@ -446,11 +446,11 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
               >
                 <button
                   onClick={() => setShowRejectModal(false)}
-                  className="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl"
+                  className="absolute top-4 right-4 text-slate-400 hover:text-ink text-2xl"
                 >
                   <X className="w-6 h-6" />
                 </button>
-                <h2 className="text-2xl font-bold text-white mb-6 text-center">Reject Appointment</h2>
+                <h2 className="text-2xl font-serif font-normal text-ink mb-6 text-center">Reject Appointment</h2>
                 <p className="text-gray-300 mb-4">
                   Reject appointment with 
                   <span className="font-semibold">
@@ -467,7 +467,7 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
                   <input
                     type="datetime-local"
                     id="suggestedDateTime"
-                    className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                     value={suggestedDateTime}
                     onChange={(e) => setSuggestedDateTime(e.target.value)}
                   />
@@ -503,11 +503,11 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
               >
                 <button
                   onClick={() => setShowChatHistoryModal(false)}
-                  className="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl"
+                  className="absolute top-4 right-4 text-slate-400 hover:text-ink text-2xl"
                 >
                   <X className="w-6 h-6" />
                 </button>
-                <h2 className="text-2xl font-bold text-white mb-6 text-center">
+                <h2 className="text-2xl font-serif font-normal text-ink mb-6 text-center">
                   Chat History with {selectedStudentForChat.name}
                 </h2>
 
@@ -524,11 +524,11 @@ const CounsellorAppointmentManagement: React.FC<CounsellorAppointmentManagementP
                       <div key={index} className="flex flex-col">
                         <div className="flex items-baseline space-x-2">
                           <span className="font-bold text-blue-300">User:</span>
-                          <p className="text-white">{chat.query}</p>
+                          <p className="text-ink">{chat.query}</p>
                         </div>
                         <div className="flex items-baseline space-x-2">
                           <span className="font-bold text-green-300">AI:</span>
-                          <p className="text-white">{chat.response}</p>
+                          <p className="text-ink">{chat.response}</p>
                         </div>
                         <span className="text-xs text-gray-500 text-right">
                           {new Date(chat.timestamp).toLocaleString()}

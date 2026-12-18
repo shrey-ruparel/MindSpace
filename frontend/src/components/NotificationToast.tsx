@@ -50,12 +50,12 @@ const NotificationToast: React.FC<NotificationToastProps> = ({ message, type, on
       <div className="flex-shrink-0">
         {getIcon()}
       </div>
-      <div className="flex-1 text-white text-sm font-medium">
+      <div className="flex-1 text-ink text-sm font-medium">
         {message}
       </div>
       <motion.button
         onClick={onClose}
-        className="flex-shrink-0 p-1 hover:bg-white/10 rounded-lg transition-colors"
+        className="flex-shrink-0 p-1 hover:bg-ink/5 rounded-lg transition-colors"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
       >

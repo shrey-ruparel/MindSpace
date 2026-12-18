@@ -100,7 +100,7 @@ const CounsellorProfileForm: React.FC<CounsellorProfileFormProps> = ({ user, add
       transition={{ duration: 0.5 }}
       className="max-w-4xl mx-auto p-8 bg-gray-800 rounded-lg shadow-lg my-8"
     >
-      <h2 className="text-3xl font-bold text-white mb-6 text-center">
+      <h2 className="text-3xl font-serif font-normal text-ink mb-6 text-center">
         {isEditMode ? 'Edit Your Counsellor Profile' : 'Complete Your Counsellor Profile'}
       </h2>
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -109,7 +109,7 @@ const CounsellorProfileForm: React.FC<CounsellorProfileFormProps> = ({ user, add
           <input
             type="text"
             id="name"
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-white"
+            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-ink"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -120,7 +120,7 @@ const CounsellorProfileForm: React.FC<CounsellorProfileFormProps> = ({ user, add
           <input
             type="email"
             id="email"
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-white"
+            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-ink"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -132,7 +132,7 @@ const CounsellorProfileForm: React.FC<CounsellorProfileFormProps> = ({ user, add
           <input
             type="text"
             id="specialization"
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-white"
+            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-ink"
             value={specialization}
             onChange={(e) => setSpecialization(e.target.value)}
             placeholder="e.g., CBT, Trauma, Anxiety"
@@ -144,7 +144,7 @@ const CounsellorProfileForm: React.FC<CounsellorProfileFormProps> = ({ user, add
           <input
             type="text"
             id="availability"
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-white"
+            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-ink"
             value={availability}
             onChange={(e) => setAvailability(e.target.value)}
             placeholder="e.g., Mon-Fri 9-5 PM"
@@ -155,7 +155,7 @@ const CounsellorProfileForm: React.FC<CounsellorProfileFormProps> = ({ user, add
           <input
             type="text"
             id="contact"
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-white"
+            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-ink"
             value={contact}
             onChange={(e) => setContact(e.target.value)}
             placeholder="e.g., +1 (123) 456-7890"
@@ -166,7 +166,7 @@ const CounsellorProfileForm: React.FC<CounsellorProfileFormProps> = ({ user, add
           <textarea
             id="bio"
             rows={5}
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-white"
+            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-blue-500 focus:border-blue-500 text-ink"
             value={bio}
             onChange={(e) => setBio(e.target.value)}
             placeholder="Tell us about yourself and your approach to counselling."

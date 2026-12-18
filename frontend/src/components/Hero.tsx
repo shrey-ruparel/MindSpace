@@ -1,232 +1,155 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Brain, Shield, Users, Clock, Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 
 interface HeroProps {
   setActiveSection: (section: string) => void;
   isAuthenticated: boolean;
   setShowAuthModal: (show: boolean) => void;
-  user: any; // Add user prop
+  user: any;
 }
 
-const Hero: React.FC<HeroProps> = ({ setActiveSection, isAuthenticated, setShowAuthModal, user }) => {
-  const features = [
-    {
-      icon: Brain,
-      title: 'AI-Powered Support',
-      description: '24/7 intelligent assistance for immediate mental health support',
-      color: 'from-cyan-400 to-blue-500'
-    },
-    {
-      icon: Shield,
-      title: 'Complete Confidentiality',
-      description: 'Your privacy is protected with end-to-end encryption',
-      color: 'from-blue-400 to-purple-500'
-    },
-    {
-      icon: Users,
-      title: 'Peer Community',
-      description: 'Connect with fellow students in a safe, supportive environment',
-      color: 'from-purple-400 to-pink-500'
-    },
-    {
-      icon: Clock,
-      title: 'Flexible Scheduling',
-      description: 'Book appointments that fit your academic schedule',
-      color: 'from-pink-400 to-red-500'
-    }
-  ];
+// A small, real check-in: pick how you feel, get one honest next step.
+const moods = [
+  { label: 'Rough', face: '😞', note: "That's okay. Talking it through with a counsellor can lighten the load.", cta: 'Book a session', section: 'appointments' },
+  { label: 'Low', face: '😕', note: 'Low days happen. A short grounding exercise in Resources may help right now.', cta: 'Open resources', section: 'resources' },
+  { label: 'Okay', face: '😐', note: "Steady is good. Want to jot down what's on your mind with the assistant?", cta: 'Start a chat', section: 'chat' },
+  { label: 'Good', face: '🙂', note: 'Nice. A two-minute self-check is a good way to notice how the past fortnight has really been.', cta: 'Take a self-check', section: 'self-check' },
+  { label: 'Great', face: '😄', note: 'Love that. Someone in the forum might need to hear what is working for you.', cta: 'Visit the forum', section: 'forum' },
+];
 
-  const actionCards = [
-    {
-      title: 'Start a Session',
-      description: 'Connect with a counselor now',
-      action: () => setActiveSection('appointments'),
-      icon: '🎯',
-      glow: 'hover:shadow-cyan-400/50'
-    },
-    {
-      title: 'Explore Resources',
-      description: 'Meditation, guides, and tools',
-      action: () => setActiveSection('resources'),
-      icon: '📚',
-      glow: 'hover:shadow-blue-400/50'
-    },
-    {
-      title: 'Join Community',
-      description: 'Connect with peer support',
-      action: () => setActiveSection('forum'),
-      icon: '🤝',
-      glow: 'hover:shadow-purple-400/50'
+const offerings = [
+  { n: '01', title: 'Talk to a counsellor', body: 'Book a confidential video session at a time that works around your classes.', section: 'appointments' },
+  { n: '02', title: 'Check in with yourself', body: 'Short PHQ-9 and GAD-7 questionnaires help you notice how you have really been doing.', section: 'self-check' },
+  { n: '03', title: 'A forum without judgement', body: 'Post under your name or anonymously. Posts that sound like a crisis are flagged so someone can reach out.', section: 'forum' },
+  { n: '04', title: 'Guides that are actually useful', body: 'Sleep, exam stress, loneliness, burnout: practical reads and exercises, not lectures.', section: 'resources' },
+];
+
+const Hero: React.FC<HeroProps> = ({ setActiveSection, isAuthenticated, setShowAuthModal, user }) => {
+  const [mood, setMood] = useState<number | null>(null);
+
+  const go = (section: string) => {
+    if (!isAuthenticated && section !== 'resources') {
+      setShowAuthModal(true);
+      return;
     }
-  ];
+    if (section === 'appointments' && user?.role === 'counsellor') {
+      setActiveSection('counsellor-appointments');
+      return;
+    }
+    setActiveSection(section);
+  };
 
   return (
-    <div className="pt-16 min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-400/30 mb-6"
-            >
-              <Sparkles className="w-4 h-4 text-cyan-400 mr-2" />
-              <span className="text-cyan-300 text-sm font-medium">Stigma-Free Mental Health Support</span>
-            </motion.div>
-
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-cyan-200 to-blue-200 bg-clip-text text-transparent">
-              Your Digital
+    <div className="pt-16 min-h-screen bg-paper">
+      <section className="px-4 sm:px-6 lg:px-8 pt-16 pb-20">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <p className="text-sm font-medium tracking-wide text-clay-600 mb-5">
+              MindSpace · for college students
+            </p>
+            <h1 className="font-serif text-[2.6rem] leading-[1.08] md:text-6xl text-ink mb-6">
+              Exams, deadlines, <em className="text-sage-600">2&nbsp;a.m.&nbsp;thoughts.</em>
               <br />
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-                Wellness Companion
-              </span>
+              You don't have to carry them alone.
             </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed"
-            >
-              Empowering college students with AI-powered mental health support, 
-              confidential counseling, and a supportive peer community.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-              className="flex flex-col sm:flex-row gap-6 justify-center items-center"
-            >
-              <motion.button
-                onClick={() => {
-                  if (isAuthenticated) {
-                    if (user?.role === 'counsellor') {
-                      setActiveSection('counsellor-appointments');
-                    } else {
-                      setActiveSection('appointments');
-                    }
-                  } else {
-                    setShowAuthModal(true);
-                  }
-                }}
-                className="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl font-semibold text-white shadow-2xl overflow-hidden"
-                whileHover={{ 
-                  scale: 1.05,
-                  boxShadow: "0 0 40px rgba(6, 182, 212, 0.6)"
-                }}
-                whileTap={{ scale: 0.95 }}
+            <p className="text-lg text-stone-600 max-w-xl leading-relaxed mb-9">
+              A quiet place to check in with yourself, talk to a counsellor, and hear from
+              students going through the same things. Free, private, and here when you need it.
+            </p>
+            <div className="flex flex-wrap items-center gap-5">
+              <button
+                onClick={() => (isAuthenticated ? go('appointments') : setShowAuthModal(true))}
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 font-medium text-paper hover:bg-sage-700 transition-colors"
               >
-                <div className="relative z-10 flex items-center">
-                  {isAuthenticated ? 'Get Started Now' : 'Login / Register'}
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </div>
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity"
-                  initial={false}
-                />
-              </motion.button>
-
-              <motion.button
+                {isAuthenticated ? 'Book a session' : 'Create a free account'}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
                 onClick={() => setActiveSection('resources')}
-                className="px-8 py-4 border-2 border-cyan-400/50 text-cyan-400 rounded-xl font-semibold hover:bg-cyan-400/10 hover:border-cyan-400 transition-all duration-300"
-                whileHover={{ 
-                  scale: 1.05,
-                  textShadow: "0 0 8px rgba(6, 182, 212, 0.8)"
-                }}
-                whileTap={{ scale: 0.95 }}
+                className="font-medium text-ink underline decoration-clay-400 decoration-2 underline-offset-4 hover:text-clay-600"
               >
-                Explore Resources
-              </motion.button>
-            </motion.div>
+                Browse self-help resources
+              </button>
+            </div>
           </motion.div>
 
-          {/* Feature Cards */}
+          {/* Check-in card */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="relative"
           >
-            {features.map((feature, index) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 + index * 0.1, duration: 0.6 }}
-                className="group relative p-6 bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm border border-cyan-500/20 rounded-2xl hover:border-cyan-400/40 transition-all duration-300"
-                whileHover={{ 
-                  y: -10,
-                  boxShadow: "0 20px 40px rgba(6, 182, 212, 0.2)"
-                }}
-              >
-                <div className="relative z-10">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${feature.color} p-3 mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                    <feature.icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                    {feature.title}
-                  </h3>
-                  <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
-                    {feature.description}
-                  </p>
-                </div>
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-blue-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  initial={false}
-                />
-              </motion.div>
-            ))}
+            <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-sage-100" aria-hidden />
+            <div className="relative rounded-[1.75rem] border border-stone-200 bg-white p-7 shadow-soft">
+              <p className="font-serif text-2xl text-ink mb-1">How are you, honestly?</p>
+              <p className="text-sm text-stone-500 mb-6">A ten-second check-in. Nothing is saved.</p>
+              <div className="grid grid-cols-5 gap-2 mb-6">
+                {moods.map((m, i) => (
+                  <button
+                    key={m.label}
+                    onClick={() => setMood(i)}
+                    className={`flex flex-col items-center gap-1 rounded-2xl border py-3 transition-colors ${
+                      mood === i ? 'border-sage-500 bg-sage-50' : 'border-stone-200 hover:border-stone-300'
+                    }`}
+                    aria-pressed={mood === i}
+                  >
+                    <span className="text-2xl" aria-hidden>{m.face}</span>
+                    <span className="text-xs text-stone-600">{m.label}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="min-h-[92px] rounded-2xl bg-stone-50 p-4 text-[15px] leading-relaxed text-stone-700">
+                {mood === null ? (
+                  <span className="text-stone-500">Pick whatever fits. There's no wrong answer.</span>
+                ) : (
+                  <>
+                    <p className="mb-2">{moods[mood].note}</p>
+                    <button onClick={() => go(moods[mood].section)} className="inline-flex items-center gap-1 font-medium text-sage-700 hover:text-sage-800">
+                      {moods[mood].cta} <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
           </motion.div>
+        </div>
+      </section>
 
-          {/* Action Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 0.8 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          >
-            {actionCards.map((card, index) => (
-              <motion.div
-                key={card.title}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1.2 + index * 0.1, duration: 0.6 }}
-                onClick={card.action}
-                className={`group cursor-pointer p-8 bg-gradient-to-br from-slate-800/70 to-slate-900/70 backdrop-blur-sm border border-cyan-500/30 rounded-2xl hover:border-cyan-400/60 transition-all duration-300 ${card.glow} hover:shadow-2xl`}
-                whileHover={{ 
-                  y: -5,
-                  scale: 1.02
-                }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                  {card.icon}
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
-                  {card.title}
-                </h3>
-                <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
-                  {card.description}
-                </p>
-                <motion.div
-                  className="mt-4 flex items-center text-cyan-400 opacity-0 group-hover:opacity-100 transition-all duration-300"
-                  initial={{ x: -10 }}
-                  whileHover={{ x: 0 }}
-                >
-                  <span className="font-medium mr-2">Get Started</span>
-                  <ArrowRight className="w-4 h-4" />
-                </motion.div>
-              </motion.div>
+      {/* What's here */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-20">
+        <div className="max-w-6xl mx-auto border-t border-stone-200 pt-14">
+          <h2 className="font-serif text-3xl text-ink mb-10 max-w-md">What you'll find here</h2>
+          <div className="grid md:grid-cols-2 gap-x-14 gap-y-10">
+            {offerings.map(o => (
+              <button key={o.n} onClick={() => go(o.section)} className="group flex gap-5 text-left">
+                <span className="font-serif text-lg text-clay-500 pt-0.5">{o.n}</span>
+                <span>
+                  <span className="block text-xl font-semibold text-ink mb-1.5 group-hover:text-sage-700 transition-colors">{o.title}</span>
+                  <span className="block text-stone-600 leading-relaxed">{o.body}</span>
+                </span>
+              </button>
             ))}
-          </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Crisis strip */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="max-w-6xl mx-auto rounded-2xl bg-ink px-7 py-6 text-paper flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <p className="text-lg">
+            <span className="font-serif text-xl">Need help right now?</span>{' '}
+            <span className="text-stone-300">MindSpace isn't an emergency service.</span>
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a href="tel:14416" className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 font-medium text-ink hover:bg-sage-100">
+              <Phone className="w-4 h-4" /> Tele-MANAS 14416
+            </a>
+            <a href="tel:112" className="inline-flex items-center gap-2 rounded-full border border-stone-500 px-5 py-2.5 font-medium hover:bg-white/10">
+              Emergency 112
+            </a>
+          </div>
         </div>
       </section>
     </div>

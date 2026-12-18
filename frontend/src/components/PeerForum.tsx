@@ -154,7 +154,7 @@ const PeerForum: React.FC<PeerForumProps> = ({ addNotification, user }) => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-serif font-normal mb-4 text-sage-700">
             Peer Support Forum
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
@@ -170,7 +170,7 @@ const PeerForum: React.FC<PeerForumProps> = ({ addNotification, user }) => {
             className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-500/20 to-cyan-500/20 border border-green-400/30 rounded-full mb-8"
           >
             <Shield className="w-5 h-5 text-green-400 mr-2" />
-            <span className="text-green-300 font-medium">AI-Moderated Safe Space</span>
+            <span className="text-green-300 font-medium">Moderated, judgement-free space</span>
           </motion.div>
         </motion.div>
 
@@ -183,7 +183,7 @@ const PeerForum: React.FC<PeerForumProps> = ({ addNotification, user }) => {
             className="space-y-4"
           >
             <div className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl">
-              <h3 className="text-lg font-semibold text-white mb-4">Categories</h3>
+              <h3 className="text-lg font-semibold text-ink mb-4">Categories</h3>
               <div className="space-y-2">
                 {categories.map((category) => (
                   <motion.button
@@ -210,7 +210,7 @@ const PeerForum: React.FC<PeerForumProps> = ({ addNotification, user }) => {
 
             {/* Community Guidelines */}
             <div className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl">
-              <h3 className="text-lg font-semibold text-white mb-4">Community Rules</h3>
+              <h3 className="text-lg font-semibold text-ink mb-4">Community Rules</h3>
               <ul className="text-sm text-gray-400 space-y-2">
                 <li className="flex items-start space-x-2">
                   <Heart className="w-3 h-3 text-red-400 mt-1 flex-shrink-0" />
@@ -262,7 +262,7 @@ const PeerForum: React.FC<PeerForumProps> = ({ addNotification, user }) => {
                     onClick={(e) => e.stopPropagation()}
                     className="w-full max-w-2xl bg-slate-800 border border-cyan-400/30 rounded-2xl p-6 max-h-[90vh] overflow-y-auto"
                   >
-                    <h3 className="text-2xl font-bold text-white mb-6">Share Your Experience</h3>
+                    <h3 className="text-2xl font-bold text-ink mb-6">Share Your Experience</h3>
                     
                     <div className="space-y-4">
                       <div>
@@ -274,7 +274,7 @@ const PeerForum: React.FC<PeerForumProps> = ({ addNotification, user }) => {
                           value={newPostTitle}
                           onChange={(e) => setNewPostTitle(e.target.value)}
                           placeholder="What would you like to share?"
-                          className="w-full p-3 bg-slate-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                          className="w-full p-3 bg-slate-700 border border-gray-600 rounded-xl text-ink placeholder-gray-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
                         />
                       </div>
 
@@ -287,7 +287,7 @@ const PeerForum: React.FC<PeerForumProps> = ({ addNotification, user }) => {
                           onChange={(e) => setNewPostContent(e.target.value)}
                           rows={6}
                           placeholder="Share your thoughts, experiences, or questions..."
-                          className="w-full p-3 bg-slate-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 resize-none"
+                          className="w-full p-3 bg-slate-700 border border-gray-600 rounded-xl text-ink placeholder-gray-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 resize-none"
                         />
                       </div>
 
@@ -407,7 +407,7 @@ const PeerForum: React.FC<PeerForumProps> = ({ addNotification, user }) => {
                             </div>
                           </div>
 
-                          <h3 className="text-lg font-semibold text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                          <h3 className="text-lg font-semibold text-ink mb-3 group-hover:text-cyan-300 transition-colors">
                             {post.title}
                           </h3>
 

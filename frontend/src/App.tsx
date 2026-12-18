@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import Navbar from './components/Navbar';
+import SelfCheck from './components/SelfCheck';
 import Hero from './components/Hero';
 import AIChat from './components/AIChat';
 import AppointmentBooking from './components/AppointmentBooking';
@@ -154,13 +155,14 @@ function App() {
       // Redirect to home or show auth modal if not authenticated and trying to access private sections
       // For now, let's just show the auth modal
       return (
-        <div className="flex flex-col items-center justify-center min-h-[50vh]">
-          <h2 className="text-3xl font-bold mb-4">Please log in to access this section</h2>
+        <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 text-center">
+          <h2 className="font-serif text-3xl text-ink mb-3">Sign in to continue</h2>
+          <p className="text-stone-600 mb-6 max-w-md">This part of MindSpace is just for members. It only takes a minute to create a free account.</p>
           <button 
             onClick={() => setShowAuthModal(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-full transition duration-300"
+            className="rounded-full bg-ink px-6 py-3 font-medium text-paper hover:bg-sage-700 transition-colors"
           >
-            Login / Register
+            Sign in or create account
           </button>
         </div>
       );
@@ -169,6 +171,8 @@ function App() {
     switch (activeSection) {
       case 'appointments':
         return <AppointmentBooking addNotification={addNotification} user={user} />;
+      case 'self-check':
+        return <SelfCheck addNotification={addNotification} onBookSession={() => setActiveSection('appointments')} />;
       case 'resources':
         return <ResourceHub user={user} />;
       case 'forum':
@@ -195,17 +199,12 @@ function App() {
           <p>Access Denied</p>
         );
       default:
-        return <Hero setActiveSection={setActiveSection} isAuthenticated={isAuthenticated} setShowAuthModal={setShowAuthModal} user={user} />;
+        return <Hero setActiveSection={(s) => (s === 'chat' ? setShowChat(true) : setActiveSection(s))} isAuthenticated={isAuthenticated} setShowAuthModal={setShowAuthModal} user={user} />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-x-hidden">
-      {/* Animated background patterns */}
-      <div className="fixed inset-0 opacity-20 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
-      </div>
+    <div className="min-h-screen bg-paper text-ink overflow-x-hidden">
 
       <Navbar 
         activeSection={activeSection} 
@@ -244,31 +243,12 @@ function App() {
       {/* Floating Chat Toggle */}
       <motion.button
         onClick={() => setShowChat(!showChat)}
-        className="fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full shadow-2xl z-50 flex items-center justify-center group"
-        whileHover={{ 
-          scale: 1.1,
-          boxShadow: "0 0 30px rgba(6, 182, 212, 0.8)"
-        }}
-        whileTap={{ scale: 0.95 }}
-        animate={{
-          boxShadow: showChat 
-            ? "0 0 20px rgba(6, 182, 212, 0.6)"
-            : ["0 0 10px rgba(6, 182, 212, 0.4)", "0 0 20px rgba(6, 182, 212, 0.8)", "0 0 10px rgba(6, 182, 212, 0.4)"]
-        }}
-        transition={{
-          boxShadow: {
-            duration: 2,
-            repeat: showChat ? 0 : Infinity,
-            ease: "easeInOut"
-          }
-        }}
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-ink pl-4 pr-5 py-3 text-paper shadow-soft hover:bg-sage-700 transition-colors"
+        whileTap={{ scale: 0.97 }}
+        aria-label={showChat ? 'Close chat' : 'Talk to the assistant'}
       >
-        <motion.div
-          animate={{ rotate: showChat ? 45 : 0 }}
-          className="text-2xl"
-        >
-          {showChat ? '✕' : '💬'}
-        </motion.div>
+        <span className="text-lg leading-none" aria-hidden>{showChat ? '✕' : '✳'}</span>
+        <span className="text-sm font-medium">{showChat ? 'Close' : 'Talk it through'}</span>
       </motion.button>
 
       <Footer />

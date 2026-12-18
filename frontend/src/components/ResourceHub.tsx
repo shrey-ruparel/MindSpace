@@ -173,8 +173,8 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
         <motion.div initial={{ y: -30 }} animate={{ y: 0 }} exit={{ y: -30 }} className="bg-slate-800 rounded-lg shadow-xl w-full max-w-md p-8 relative">
-          <button onClick={onClose} className="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">×</button>
-          <h2 className="text-2xl font-bold text-white mb-6 text-center">Upload New Resource</h2>
+          <button onClick={onClose} className="absolute top-4 right-4 text-slate-400 hover:text-ink text-xl font-bold">×</button>
+          <h2 className="text-2xl font-serif font-normal text-ink mb-6 text-center">Upload New Resource</h2>
           {uploadError && <p className="text-center text-red-500 mb-4">{uploadError}</p>}
           <form onSubmit={handleUploadSubmit} className="space-y-4">
             <div>
@@ -182,7 +182,7 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
               <input
                 type="text"
                 id="uploadTitle"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={uploadTitle}
                 onChange={(e) => setUploadTitle(e.target.value)}
                 required
@@ -193,7 +193,7 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
               <textarea
                 id="uploadDescription"
                 rows={3}
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
                 value={uploadDescription}
                 onChange={(e) => setUploadDescription(e.target.value)}
               ></textarea>
@@ -202,7 +202,7 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
               <label htmlFor="uploadCategory" className="block text-slate-300 text-sm font-bold mb-2">Category</label>
               <select
                 id="uploadCategory"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={uploadCategory}
                 onChange={(e) => setUploadCategory(e.target.value)}
                 required
@@ -217,7 +217,7 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
               <label htmlFor="uploadType" className="block text-slate-300 text-sm font-bold mb-2">Type</label>
               <select
                 id="uploadType"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={uploadType}
                 onChange={(e) => setUploadType(e.target.value as 'pdf' | 'audio' | 'video' | 'text' | 'tool' | 'guide')}
                 required
@@ -247,7 +247,7 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
               <input
                 type="text"
                 id="uploadTags"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={uploadTags}
                 onChange={(e) => setUploadTags(e.target.value)}
                 placeholder="e.g., stress, anxiety, meditation"
@@ -274,7 +274,7 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-serif font-normal mb-4 text-sage-700">
             Resource Hub
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
@@ -293,7 +293,7 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
                 placeholder="Search resources..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-3 w-80 bg-slate-800/50 border border-cyan-400/30 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                className="pl-10 pr-4 py-3 w-80 bg-slate-800/50 border border-cyan-400/30 rounded-xl text-ink placeholder-gray-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
             {(user && (user.role === 'admin' || user.role === 'counsellor')) && (
@@ -355,7 +355,7 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
             className="text-center py-16"
           >
             <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-2xl font-semibold text-white mb-2">No resources found</h3>
+            <h3 className="text-2xl font-semibold text-ink mb-2">No resources found</h3>
             <p className="text-gray-400">Try adjusting your search or filter criteria</p>
             <motion.button
               onClick={() => {
@@ -422,7 +422,7 @@ const ResourceHub: React.FC<ResourceHubProps> = ({ user }) => {
                     </div>
 
                     {/* Content */}
-                    <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-cyan-300 transition-colors">
+                    <h3 className="text-xl font-semibold text-ink mb-2 group-hover:text-cyan-300 transition-colors">
                       {resource.title}
                     </h3>
                     {resource.user_id && (

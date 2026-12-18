@@ -155,11 +155,11 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
         >
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl"
+            className="absolute top-4 right-4 text-slate-400 hover:text-ink text-2xl"
           >
             <X className="w-6 h-6" />
           </button>
-          <h2 className="text-3xl font-bold text-white mb-6 text-center">
+          <h2 className="text-3xl font-serif font-normal text-ink mb-6 text-center">
             {editingCounsellor ? 'Edit Counsellor' : 'Add New Counsellor'}
           </h2>
 
@@ -171,7 +171,7 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
               <input
                 type="text"
                 id="name"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -182,7 +182,7 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
               <input
                 type="text"
                 id="specialization"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={specialization}
                 onChange={(e) => setSpecialization(e.target.value)}
                 required
@@ -193,7 +193,7 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
               <input
                 type="text"
                 id="availability"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={availability}
                 onChange={(e) => setAvailability(e.target.value)}
                 required
@@ -204,7 +204,7 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
               <input
                 type="text"
                 id="contact"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
                 required
@@ -215,7 +215,7 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
               <input
                 type="email"
                 id="email"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -226,7 +226,7 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
               <textarea
                 id="bio"
                 rows={3}
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
               ></textarea>
@@ -268,7 +268,7 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
   return (
     <div className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl font-bold text-white">Counsellors Management</h2>
+        <h2 className="text-3xl font-serif font-normal text-ink">Counsellors Management</h2>
         <motion.button
           onClick={() => { setEditingCounsellor(null); setShowModal(true); }}
           className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-green-500 to-teal-500 text-white rounded-xl font-semibold shadow-lg"
@@ -322,7 +322,7 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
                       <th className="py-3 px-6 text-center">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="text-white text-sm font-light">
+                  <tbody className="text-ink text-sm font-light">
                     {approvedCounsellors.map((counsellor) => (
                       <tr key={counsellor._id} className="border-b border-slate-700 hover:bg-slate-700/50">
                         <td className="py-3 px-6 text-left whitespace-nowrap">
@@ -390,7 +390,7 @@ const CounsellorManagement: React.FC<CounsellorManagementProps> = ({ addNotifica
                       alt={counsellor.name}
                       className="w-24 h-24 rounded-full object-cover mb-4 border-2 border-orange-400"
                     />
-                    <h3 className="text-xl font-semibold text-white mb-2">{counsellor.name}</h3>
+                    <h3 className="text-xl font-semibold text-ink mb-2">{counsellor.name}</h3>
                     <p className="text-orange-400 text-sm mb-1">{counsellor.specialization}</p>
                     <p className="text-gray-400 text-sm mb-4">{counsellor.email}</p>
                     <p className="text-gray-300 text-sm mb-4 line-clamp-3">{counsellor.bio || 'No bio provided.'}</p>

@@ -117,7 +117,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, addNotification }
           animate={{ opacity: 1, y: 0 }}
           className="mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-serif font-normal mb-4 text-sage-700">
             Admin Dashboard
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl">
@@ -184,11 +184,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, addNotification }
                     >
                       <div className="flex items-center justify-between mb-4">
                         <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${stat.color} p-3 group-hover:scale-110 transition-transform duration-300`}>
-                          <stat.icon className="w-6 h-6 text-white" />
+                          <stat.icon className="w-6 h-6 text-ink" />
                         </div>
                       </div>
 
-                      <h3 className="text-2xl font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">
+                      <h3 className="text-2xl font-bold text-ink mb-1 group-hover:text-cyan-300 transition-colors">
                         {stat.value}
                       </h3>
                       <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
@@ -211,7 +211,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, addNotification }
                     transition={{ delay: 0.6 }}
                     className="lg:col-span-2 p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl"
                   >
-                    <h3 className="text-2xl font-semibold text-white mb-6 flex items-center">
+                    <h3 className="text-2xl font-semibold text-ink mb-6 flex items-center">
                       <TrendingUp className="w-6 h-6 text-cyan-400 mr-2" />
                       Wellness Trends
                     </h3>
@@ -242,7 +242,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, addNotification }
                     transition={{ delay: 0.8 }}
                     className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl"
                   >
-                    <h3 className="text-2xl font-semibold text-white mb-6 flex items-center">
+                    <h3 className="text-2xl font-semibold text-ink mb-6 flex items-center">
                       <Brain className="w-6 h-6 text-purple-400 mr-2" />
                       Top Concerns
                     </h3>
@@ -271,7 +271,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, addNotification }
                   transition={{ delay: 1 }}
                   className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl"
                 >
-                  <h3 className="text-2xl font-semibold text-white mb-6 flex items-center">
+                  <h3 className="text-2xl font-semibold text-ink mb-6 flex items-center">
                     <Activity className="w-6 h-6 text-green-400 mr-2" />
                     Recent Activity
                   </h3>

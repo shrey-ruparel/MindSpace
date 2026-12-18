@@ -221,7 +221,7 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-serif font-normal mb-4 text-sage-700">
             Book Your Session
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
@@ -246,7 +246,7 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
               transition={{ delay: 0.2 }}
               className="lg:col-span-2"
             >
-              <h2 className="text-2xl font-semibold text-white mb-6 flex items-center">
+              <h2 className="text-2xl font-serif font-normal text-ink mb-6 flex items-center">
                 <User className="w-6 h-6 text-cyan-400 mr-2" />
                 Choose Your Counselor
               </h2>
@@ -261,7 +261,7 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
                       onClick={() => setSelectedCounselorId(counselor._id)}
                       className={`p-6 rounded-2xl border cursor-pointer transition-all duration-300 ${
                         selectedCounselorId === counselor._id
-                          ? 'border-cyan-400 bg-cyan-400/10 shadow-lg shadow-cyan-400/20'
+                          ? 'border-cyan-400 bg-cyan-400/10 shadow-lg '
                           : 'border-cyan-500/20 bg-slate-800/50 hover:border-cyan-400/40 hover:bg-slate-800/70'
                       }`}
                       whileHover={{ 
@@ -278,7 +278,7 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
                         )}
                         <div className="flex-1">
                           <div className="flex items-center justify-between mb-2">
-                            <h3 className="text-xl font-semibold text-white">{counselor.name}</h3>
+                            <h3 className="text-xl font-semibold text-ink">{counselor.name}</h3>
                             <div className="flex items-center space-x-1">
                               <Star className="w-4 h-4 text-yellow-400 fill-current" />
                               <span className="text-yellow-400 font-medium">{counselor.rating || 'N/A'}</span>
@@ -307,7 +307,7 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
             >
               {/* Appointment Type */}
               <div className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl">
-                <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
+                <h3 className="text-lg font-semibold text-ink mb-4 flex items-center">
                   <Video className="w-5 h-5 text-cyan-400 mr-2" />
                   Session Type
                 </h3>
@@ -337,7 +337,7 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
 
               {/* Date Selection */}
               <div className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl">
-                <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
+                <h3 className="text-lg font-semibold text-ink mb-4 flex items-center">
                   <Calendar className="w-5 h-5 text-cyan-400 mr-2" />
                   Select Date
                 </h3>
@@ -364,7 +364,7 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
 
               {/* Time Selection */}
               <div className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl">
-                <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
+                <h3 className="text-lg font-semibold text-ink mb-4 flex items-center">
                   <Clock className="w-5 h-5 text-cyan-400 mr-2" />
                   Select Time
                 </h3>
@@ -411,7 +411,7 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
           transition={{ delay: 0.6 }}
           className="mt-12 p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl"
         >
-          <h2 className="text-2xl font-semibold text-white mb-6 flex items-center">
+          <h2 className="text-2xl font-serif font-normal text-ink mb-6 flex items-center">
             <Calendar className="w-6 h-6 text-purple-400 mr-2" />
             My Appointments
           </h2>
@@ -432,7 +432,7 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
                   className="p-4 bg-slate-700/30 rounded-xl flex items-center justify-between"
                 >
                   <div>
-                    <p className="text-white font-medium">Counselor: {appointment.counsellor_id.name}</p>
+                    <p className="text-ink font-medium">Counselor: {appointment.counsellor_id.name}</p>
                     <p className="text-gray-400 text-sm">Date: {new Date(appointment.datetime).toLocaleDateString()}</p>
                     <p className="text-gray-400 text-sm">Time: {new Date(appointment.datetime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                     {appointment.meetLink && (
@@ -526,11 +526,11 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
               >
                 <button
                   onClick={() => setShowConfirmCancelModal(false)}
-                  className="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl"
+                  className="absolute top-4 right-4 text-slate-400 hover:text-ink text-2xl"
                 >
                   <X className="w-6 h-6" />
                 </button>
-                <h2 className="text-2xl font-bold text-white mb-6 text-center">Confirm Cancellation</h2>
+                <h2 className="text-2xl font-serif font-normal text-ink mb-6 text-center">Confirm Cancellation</h2>
                 <p className="text-gray-300 mb-6 text-center">
                   Do you want to cancel your appointment with 
                   <span className="font-semibold"> {appointmentToCancel.counsellor_id.name}</span> on 
@@ -578,11 +578,11 @@ const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ addNotification
               >
                 <button
                   onClick={() => setShowConfirmDeleteModal(false)}
-                  className="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl"
+                  className="absolute top-4 right-4 text-slate-400 hover:text-ink text-2xl"
                 >
                   <X className="w-6 h-6" />
                 </button>
-                <h2 className="text-2xl font-bold text-white mb-6 text-center">Confirm Deletion</h2>
+                <h2 className="text-2xl font-serif font-normal text-ink mb-6 text-center">Confirm Deletion</h2>
                 <p className="text-gray-300 mb-6 text-center">
                   Do you want to delete your cancelled appointment with 
                   <span className="font-semibold"> {appointmentToDelete.counsellor_id.name}</span> on 

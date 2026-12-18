@@ -92,22 +92,22 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess, addNotification }) 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-[100] p-4"
+        className="fixed inset-0 bg-ink/40 backdrop-blur-sm flex items-center justify-center z-[100] p-4"
       >
         <motion.div
           initial={{ y: -50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -50, opacity: 0 }}
-          className="relative bg-slate-800 rounded-lg shadow-xl p-8 w-full max-w-md border border-slate-700"
+          className="relative bg-paper rounded-3xl shadow-soft p-8 w-full max-w-md border border-stone-200"
         >
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl"
+            className="absolute top-4 right-4 text-slate-400 hover:text-ink text-2xl"
           >
             &times;
           </button>
-          <h2 className="text-3xl font-bold text-white mb-6 text-center">
-            {isLogin ? 'Login' : 'Register'}
+          <h2 className="font-serif text-3xl text-ink mb-6 text-center">
+            {isLogin ? 'Welcome back' : 'Create your account'}
           </h2>
 
           {error && <p className="text-red-500 text-center mb-4">{error}</p>}
@@ -120,7 +120,7 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess, addNotification }) 
                 <input
                   type="text"
                   id="otp"
-                  className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="shadow appearance-none border border-slate-700 rounded-xl w-full py-2.5 px-3 bg-white text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   required
@@ -143,7 +143,7 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess, addNotification }) 
                   <input
                     type="text"
                     id="name"
-                    className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="shadow appearance-none border border-slate-700 rounded-xl w-full py-2.5 px-3 bg-white text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required={!isLogin}
@@ -155,7 +155,7 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess, addNotification }) 
                 <input
                   type="email"
                   id="email"
-                  className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="shadow appearance-none border border-slate-700 rounded-xl w-full py-2.5 px-3 bg-white text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -167,14 +167,14 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess, addNotification }) 
                   <input
                     type={showPassword ? "text" : "password"}
                     id="password"
-                    className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10"
+                    className="shadow appearance-none border border-slate-700 rounded-xl w-full py-2.5 px-3 bg-white text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                   />
                   <button
                     type="button"
-                    className="absolute right-2 text-slate-400 hover:text-white focus:outline-none p-1 flex items-center h-full"
+                    className="absolute right-2 text-slate-400 hover:text-ink focus:outline-none p-1 flex items-center h-full"
                     style={{ top: '50%', transform: 'translateY(-50%)', height: 'auto' }}
                     tabIndex={-1}
                     onClick={() => setShowPassword((prev) => !prev)}
@@ -197,7 +197,7 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess, addNotification }) 
                   <label htmlFor="role" className="block text-slate-300 text-sm font-bold mb-2">Role</label>
                   <select
                     id="role"
-                    className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="shadow appearance-none border border-slate-700 rounded-xl w-full py-2.5 px-3 bg-white text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                     value={role}
                     onChange={(e) => setRole(e.target.value as 'student' | 'counsellor')}
                   >
@@ -211,7 +211,7 @@ const Auth: React.FC<AuthProps> = ({ onClose, onAuthSuccess, addNotification }) 
                 className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full focus:outline-none focus:shadow-outline transition duration-300 disabled:opacity-50"
                 disabled={loading}
               >
-                {loading ? 'Loading...' : (isLogin ? 'Login' : 'Register')}
+                {loading ? 'Please wait…' : (isLogin ? 'Sign in' : 'Create account')}
               </button>
             </form>
           )}

@@ -157,7 +157,7 @@ const EmergencyButton: React.FC<EmergencyButtonProps> = ({ addNotification, user
           }
         }}
       >
-        <div className="text-white text-lg font-bold">SOS</div>
+        <div className="text-ink text-lg font-bold">SOS</div>
       </motion.button>
 
       {/* SOS Confirmation Modal */}
@@ -178,7 +178,7 @@ const EmergencyButton: React.FC<EmergencyButtonProps> = ({ addNotification, user
               className="w-full max-w-md bg-gradient-to-br from-red-800/95 to-red-900/95 backdrop-blur-lg border border-red-400/30 rounded-2xl p-6 text-center"
             >
               <AlertCircle className="w-16 h-16 text-red-300 mx-auto mb-4" />
-              <h2 className="text-3xl font-bold text-white mb-4">Confirm SOS Alert</h2>
+              <h2 className="text-3xl font-serif font-normal text-ink mb-4">Confirm SOS Alert</h2>
               <p className="text-red-100 mb-6">
                 Are you sure you want to send an immediate SOS alert to support staff?
                 This will notify all available counsellors and administrators.
@@ -234,9 +234,9 @@ const EmergencyButton: React.FC<EmergencyButtonProps> = ({ addNotification, user
                   transition={{ type: "spring", delay: 0.2 }}
                   className="w-20 h-20 bg-gradient-to-r from-red-500 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center"
                 >
-                  <div className="text-white text-2xl font-bold">🆘</div>
+                  <div className="text-ink text-2xl font-bold">🆘</div>
                 </motion.div>
-                <h2 className="text-3xl font-bold text-white mb-2">Emergency Support</h2>
+                <h2 className="text-3xl font-serif font-normal text-ink mb-2">Emergency Support</h2>
                 <p className="text-gray-300 max-w-md mx-auto">
                   If you're experiencing a mental health crisis, you're not alone. 
                   Help is available 24/7.
@@ -260,10 +260,10 @@ const EmergencyButton: React.FC<EmergencyButtonProps> = ({ addNotification, user
                   >
                     <div className="flex items-center space-x-4">
                       <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${contact.color} flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                        <contact.icon className="w-6 h-6 text-white" />
+                        <contact.icon className="w-6 h-6 text-ink" />
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-semibold text-white group-hover:text-red-300 transition-colors">
+                        <h3 className="font-semibold text-ink group-hover:text-red-300 transition-colors">
                           {contact.name}
                         </h3>
                         <p className="text-red-300 font-mono text-lg">{contact.number}</p>

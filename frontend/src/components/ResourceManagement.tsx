@@ -144,11 +144,11 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
         >
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl"
+            className="absolute top-4 right-4 text-slate-400 hover:text-ink text-2xl"
           >
             <X className="w-6 h-6" />
           </button>
-          <h2 className="text-3xl font-bold text-white mb-6 text-center">
+          <h2 className="text-3xl font-serif font-normal text-ink mb-6 text-center">
             {editingResource ? 'Edit Resource' : 'Add New Resource'}
           </h2>
 
@@ -160,7 +160,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
               <input
                 type="text"
                 id="title"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
@@ -171,7 +171,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
               <textarea
                 id="description"
                 rows={3}
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               ></textarea>
@@ -181,7 +181,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
               <input
                 type="text"
                 id="category"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 required
@@ -191,7 +191,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
               <label htmlFor="type" className="block text-slate-300 text-sm font-bold mb-2">Type</label>
               <select
                 id="type"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={type}
                 onChange={(e) => setType(e.target.value as Resource['type'])}
                 required
@@ -206,7 +206,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
               <input
                 type="text"
                 id="duration"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
               />
@@ -219,7 +219,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
                 step="0.1"
                 min="0"
                 max="5"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={rating}
                 onChange={(e) => setRating(e.target.value)}
               />
@@ -230,7 +230,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
                 type="number"
                 id="downloads"
                 min="0"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={downloads}
                 onChange={(e) => setDownloads(e.target.value)}
               />
@@ -240,7 +240,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
               <input
                 type="text"
                 id="tags"
-                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-white leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-700 text-ink leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
                 placeholder="e.g., stress, anxiety, meditation"
@@ -280,7 +280,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
   return (
     <div className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl font-bold text-white">Resources Management</h2>
+        <h2 className="text-3xl font-serif font-normal text-ink">Resources Management</h2>
         <motion.button
           onClick={() => { setEditingResource(null); setShowModal(true); }}
           className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-green-500 to-teal-500 text-white rounded-xl font-semibold shadow-lg"
@@ -313,7 +313,7 @@ const ResourceManagement: React.FC<ResourceManagementProps> = ({ addNotification
                 <th className="py-3 px-6 text-center">Actions</th>
               </tr>
             </thead>
-            <tbody className="text-white text-sm font-light">
+            <tbody className="text-ink text-sm font-light">
               {resources.map((resource) => (
                 <tr key={resource._id} className="border-b border-slate-700 hover:bg-slate-700/50">
                   <td className="py-3 px-6 text-left whitespace-nowrap">{resource.title}</td>

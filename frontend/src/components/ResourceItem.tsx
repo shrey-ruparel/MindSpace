@@ -27,7 +27,7 @@ const ResourceItem: React.FC<ResourceItemProps> = ({ resource }) => {
     <span className="text-xs text-slate-400 uppercase">{resource.type || 'File'}</span>
         </div>
         <div>
-          <p className="font-semibold text-white">{resource.title || 'Unnamed File'}</p>
+          <p className="font-semibold text-ink">{resource.title || 'Unnamed File'}</p>
           <p className="text-sm text-slate-400">{resource.description}</p>
         </div>
       </div>

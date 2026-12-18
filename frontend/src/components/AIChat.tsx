@@ -141,10 +141,10 @@ const AIChat: React.FC<AIChatProps> = ({ showChat, setShowChat, addNotification,
               ease: "easeInOut"
             }}
           >
-            <Bot className="w-5 h-5 text-white" />
+            <Bot className="w-5 h-5 text-ink" />
           </motion.div>
           <div>
-            <h3 className="font-semibold text-white">AI Wellness Companion</h3>
+            <h3 className="font-semibold text-ink">AI Wellness Companion</h3>
             <p className="text-xs text-cyan-300">Online • Always here to help</p>
           </div>
         </div>
@@ -179,10 +179,10 @@ const AIChat: React.FC<AIChatProps> = ({ showChat, setShowChat, addNotification,
                     user && user.profile_picture ? (
                       <img src={user.profile_picture} alt="User" className="w-full h-full rounded-full object-cover" />
                     ) : (
-                      <User className="w-4 h-4 text-white" />
+                      <User className="w-4 h-4 text-ink" />
                     )
                   ) : (
-                    <Bot className="w-4 h-4 text-white" />
+                    <Bot className="w-4 h-4 text-ink" />
                   )}
                 </div>
                 <motion.div
@@ -197,7 +197,7 @@ const AIChat: React.FC<AIChatProps> = ({ showChat, setShowChat, addNotification,
                       : "0 0 15px rgba(6, 182, 212, 0.3)"
                   }}
                 >
-                  <p className="text-white text-sm leading-relaxed">{message.text}</p>
+                  <p className="text-ink text-sm leading-relaxed">{message.text}</p>
                   <p className="text-xs text-gray-400 mt-1">
                     {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </p>
@@ -217,7 +217,7 @@ const AIChat: React.FC<AIChatProps> = ({ showChat, setShowChat, addNotification,
               className="flex items-end space-x-2"
             >
               <div className="w-8 h-8 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full flex items-center justify-center">
-                <Bot className="w-4 h-4 text-white" />
+                <Bot className="w-4 h-4 text-ink" />
               </div>
               <div className="bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-400/30 p-3 rounded-2xl">
                 <div className="flex space-x-1">
@@ -255,7 +255,7 @@ const AIChat: React.FC<AIChatProps> = ({ showChat, setShowChat, addNotification,
               onKeyPress={handleKeyPress}
               placeholder="Share what's on your mind..."
               rows={1}
-              className="w-full bg-slate-700/50 border border-cyan-400/30 rounded-xl px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 resize-none"
+              className="w-full bg-slate-700/50 border border-cyan-400/30 rounded-xl px-4 py-2 text-ink placeholder-gray-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 resize-none"
               style={{ minHeight: '40px', maxHeight: '120px' }}
             />
           </div>
@@ -264,7 +264,7 @@ const AIChat: React.FC<AIChatProps> = ({ showChat, setShowChat, addNotification,
             disabled={!inputText.trim() || isTyping}
             className={`p-2 rounded-xl transition-all ${
               inputText.trim()
-                ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:shadow-lg hover:shadow-cyan-400/30'
+                ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:shadow-lg '
                 : 'bg-gray-700 text-gray-400 cursor-not-allowed'
             }`}
             whileHover={inputText.trim() ? { scale: 1.05 } : {}}

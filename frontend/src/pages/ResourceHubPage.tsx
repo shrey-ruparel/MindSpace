@@ -38,7 +38,7 @@ const mockResources = [
 
 const ResourceHubPage = () => {
   return (
-    <div className="pt-16 min-h-screen px-4 sm:px-6 lg:px-8 py-12 bg-slate-900 text-white">
+    <div className="pt-16 min-h-screen px-4 sm:px-6 lg:px-8 py-12 bg-slate-900 text-ink">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold text-center mb-8">Resource Hub Demo</h1>
         <div className="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-8" role="alert">

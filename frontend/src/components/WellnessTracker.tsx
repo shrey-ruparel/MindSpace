@@ -124,7 +124,7 @@ const WellnessTracker: React.FC<WellnessTrackerProps> = ({ addNotification, user
           }
         }}
       >
-        <Flame className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
+        <Flame className="w-6 h-6 text-ink group-hover:scale-110 transition-transform" />
         <motion.div
           className="absolute -top-1 -right-1 w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center"
           animate={{
@@ -137,7 +137,7 @@ const WellnessTracker: React.FC<WellnessTrackerProps> = ({ addNotification, user
             ease: "easeInOut"
           }}
         >
-          <span className="text-xs text-white font-bold">{currentStreak}</span>
+          <span className="text-xs text-ink font-bold">{currentStreak}</span>
         </motion.div>
       </motion.button>
 
@@ -161,10 +161,10 @@ const WellnessTracker: React.FC<WellnessTrackerProps> = ({ addNotification, user
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center space-x-3">
                   <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
-                    <Target className="w-6 h-6 text-white" />
+                    <Target className="w-6 h-6 text-ink" />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-white">Wellness Tracker</h2>
+                    <h2 className="text-2xl font-serif font-normal text-ink">Wellness Tracker</h2>
                     <p className="text-gray-400">Your journey to better mental health</p>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ const WellnessTracker: React.FC<WellnessTrackerProps> = ({ addNotification, user
                       className="p-6 bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-400/30 rounded-2xl"
                     >
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-xl font-semibold text-white">Current Streak</h3>
+                        <h3 className="text-xl font-semibold text-ink">Current Streak</h3>
                         <Flame className="w-6 h-6 text-orange-400" />
                       </div>
                       <div className="text-center">
@@ -215,7 +215,7 @@ const WellnessTracker: React.FC<WellnessTrackerProps> = ({ addNotification, user
                       className="p-6 bg-slate-800/50 border border-cyan-500/20 rounded-2xl"
                     >
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-xl font-semibold text-white">This Week</h3>
+                        <h3 className="text-xl font-semibold text-ink">This Week</h3>
                         <Calendar className="w-6 h-6 text-cyan-400" />
                       </div>
                       <div className="grid grid-cols-7 gap-2">
@@ -263,7 +263,7 @@ const WellnessTracker: React.FC<WellnessTrackerProps> = ({ addNotification, user
                       transition={{ delay: 0.3 }}
                     >
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-xl font-semibold text-white">Achievements</h3>
+                        <h3 className="text-xl font-semibold text-ink">Achievements</h3>
                         <Award className="w-6 h-6 text-purple-400" />
                       </div>
                       <div className="space-y-4">
@@ -302,7 +302,7 @@ const WellnessTracker: React.FC<WellnessTrackerProps> = ({ addNotification, user
                               </motion.div>
                               <div className="flex-1">
                                 <h4 className={`font-semibold ${
-                                  achievement.earned ? 'text-white' : 'text-gray-400'
+                                  achievement.earned ? 'text-ink' : 'text-gray-400'
                                 }`}>
                                   {achievement.title}
                                 </h4>
