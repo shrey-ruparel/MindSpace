@@ -1,1 +1,14 @@
-node_modules
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+# Never commit OAuth client files or user uploads
+client_secret*.json
+backend/uploads/
+__pycache__/
